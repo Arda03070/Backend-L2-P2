@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="860" viewBox="0 0 1280 860">
+  <rect width="1280" height="860" fill="#f7f9fb"/>
+  <text x="40" y="40" font-family="Arial" font-size="22" font-weight="bold" fill="#1f4e79">Klassediagram Jamin Manager</text>
+  <text x="40" y="64" font-family="Arial" font-size="14" fill="#333">BE-opdracht 03 · Wijzigen leverancier · Laravel MVC, PDO en stored procedures</text>
+
+  <g font-family="Arial" font-size="13">
+    <g transform="translate(40,100)">
+      <rect width="250" height="168" fill="#fff" stroke="#1f4e79" stroke-width="2"/>
+      <rect width="250" height="28" fill="#1f4e79"/>
+      <text x="12" y="19" fill="#fff" font-weight="bold">HomeController</text>
+      <text x="12" y="52" fill="#333">+ index(): View</text>
+      <text x="12" y="92" fill="#666">Controller</text>
+      <text x="12" y="116" fill="#666">toont de manager-homepage</text>
+      <text x="12" y="140" fill="#666">met de link Wijzigen Leveranciers</text>
+    </g>
+
+    <g transform="translate(330,100)">
+      <rect width="300" height="210" fill="#fff" stroke="#1f4e79" stroke-width="2"/>
+      <rect width="300" height="28" fill="#1f4e79"/>
+      <text x="12" y="19" fill="#fff" font-weight="bold">AuthenticatedSessionController</text>
+      <text x="12" y="52" fill="#333">+ create(): View</text>
+      <text x="12" y="74" fill="#333">+ store(Request): RedirectResponse</text>
+      <text x="12" y="96" fill="#333">+ destroy(Request): RedirectResponse</text>
+      <text x="12" y="136" fill="#666">Controller</text>
+      <text x="12" y="160" fill="#666">logt de manager in via het</text>
+      <text x="12" y="184" fill="#666">User-model en de Auth-facade</text>
+    </g>
+
+    <g transform="translate(670,100)">
+      <rect width="280" height="250" fill="#fff" stroke="#1f4e79" stroke-width="2"/>
+      <rect width="280" height="28" fill="#1f4e79"/>
+      <text x="12" y="19" fill="#fff" font-weight="bold">LeverancierController</text>
+      <text x="12" y="52" fill="#333">- leveranciers: LeverancierPdoRepository</text>
+      <text x="12" y="74" fill="#333">- meldingen: WijzigMelding</text>
+      <text x="12" y="104" fill="#333">+ index(Request): View</text>
+      <text x="12" y="126" fill="#333">+ show(int): View</text>
+      <text x="12" y="148" fill="#333">+ edit(int): View</text>
+      <text x="12" y="170" fill="#333">+ update(Request, int): RedirectResponse</text>
+      <text x="12" y="192" fill="#333">+ melding(Request, int): View</text>
+      <text x="12" y="222" fill="#666">Controller, geen SQL</text>
+    </g>
+
+    <g transform="translate(990,100)">
+      <rect width="250" height="168" fill="#fff" stroke="#1f4e79" stroke-width="2"/>
+      <rect width="250" height="28" fill="#1f4e79"/>
+      <text x="12" y="19" fill="#fff" font-weight="bold">WijzigLeverancierRequest</text>
+      <text x="12" y="52" fill="#333">+ authorize(): bool</text>
+      <text x="12" y="74" fill="#333">+ rules(): array</text>
+      <text x="12" y="96" fill="#333">+ messages(): array</text>
+      <text x="12" y="136" fill="#666">valideert het formulier</text>
+    </g>
+
+    <g transform="translate(40,430)">
+      <rect width="340" height="250" fill="#fff" stroke="#1f4e79" stroke-width="2"/>
+      <rect width="340" height="28" fill="#1f4e79"/>
+      <text x="12" y="19" fill="#fff" font-weight="bold">LeverancierPdoRepository</text>
+      <text x="12" y="52" fill="#333">- paginering: Paginering</text>
+      <text x="12" y="82" fill="#333">+ overzicht(int pagina): array</text>
+      <text x="12" y="104" fill="#333">+ details(int id): object|null</text>
+      <text x="12" y="126" fill="#333">+ wijzig(int id, array gegevens): void</text>
+      <text x="12" y="156" fill="#666">Model-laag</text>
+      <text x="12" y="180" fill="#666">CALL sp_GetLeveranciersOverzicht</text>
+      <text x="12" y="202" fill="#666">CALL sp_GetLeverancierDetails</text>
+      <text x="12" y="224" fill="#666">CALL sp_WijzigLeverancier</text>
+    </g>
+
+    <g transform="translate(420,430)">
+      <rect width="250" height="190" fill="#fff" stroke="#1f4e79" stroke-width="2"/>
+      <rect width="250" height="28" fill="#1f4e79"/>
+      <text x="12" y="19" fill="#fff" font-weight="bold">Paginering</text>
+      <text x="12" y="52" fill="#333">+ PER_PAGINA: int = 4</text>
+      <text x="12" y="82" fill="#333">+ offset(int pagina): int</text>
+      <text x="12" y="104" fill="#333">+ aantalPaginas(int totaal): int</text>
+      <text x="12" y="126" fill="#333">+ huidigePagina(int, int): int</text>
+      <text x="12" y="164" fill="#666">server-side paginering</text>
+    </g>
+
+    <g transform="translate(710,430)">
+      <rect width="250" height="170" fill="#fff" stroke="#1f4e79" stroke-width="2"/>
+      <rect width="250" height="28" fill="#1f4e79"/>
+      <text x="12" y="19" fill="#fff" font-weight="bold">WijzigMelding</text>
+      <text x="12" y="52" fill="#333">+ GELUKT: string</text>
+      <text x="12" y="74" fill="#333">+ TECHNISCH: string</text>
+      <text x="12" y="104" fill="#333">+ tekst(bool gelukt): string</text>
+      <text x="12" y="144" fill="#666">scenario 1 en scenario 2</text>
+    </g>
+
+    <g transform="translate(1000,430)">
+      <rect width="240" height="150" fill="#fff" stroke="#1f4e79" stroke-width="2"/>
+      <rect width="240" height="28" fill="#1f4e79"/>
+      <text x="12" y="19" fill="#fff" font-weight="bold">User</text>
+      <text x="12" y="52" fill="#333">+ name: string</text>
+      <text x="12" y="74" fill="#333">+ email: string</text>
+      <text x="12" y="96" fill="#333">+ password: string</text>
+      <text x="12" y="128" fill="#666">Model, tabel users</text>
+    </g>
+  </g>
+
+  <g stroke="#1f4e79" fill="none" stroke-width="1.5">
+    <path d="M810 350 L210 430" marker-end="url(#arrow)"/>
+    <path d="M810 350 L545 430" marker-end="url(#arrow)"/>
+    <path d="M810 350 L835 430" marker-end="url(#arrow)"/>
+    <path d="M480 205 L1120 268" marker-end="url(#arrow)"/>
+  </g>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6" fill="#1f4e79"/>
+    </marker>
+  </defs>
+  <text x="40" y="820" font-family="Arial" font-size="13" fill="#333">Pijlen: de controller gebruikt de repository, de paginering en de melding. Inloggen gebruikt User. De repository praat via PDO met MySQL.</text>
+</svg>
