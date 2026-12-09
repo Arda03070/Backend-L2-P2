@@ -107,7 +107,7 @@ $tables = [
         ['ContactPersoon', 'VARCHAR', '100', 'Nee', 'Naam van de contactpersoon.'],
         ['LeverancierNummer', 'VARCHAR', '20', 'Nee', 'UNIQUE. Nummer zoals L1029284315.'],
         ['Mobiel', 'VARCHAR', '20', 'Nee', 'Mobiel nummer, bijvoorbeeld 06-39398734.'],
-        ['ContactId', 'INT UNSIGNED', '', 'Nee', 'FK naar Contact.Id, UNIQUE. Elk adres hoort bij één leverancier.'],
+        ['ContactId', 'INT UNSIGNED', '', 'Ja', 'FK naar Contact.Id, UNIQUE. NULL bij Hom Ken Food: die leverancier heeft geen adres.'],
     ],
     'Magazijn' => [
         ['Id', 'INT UNSIGNED', '', 'Nee', 'PK, AUTO_INCREMENT. Unieke sleutel van het voorraadrecord.'],
@@ -121,7 +121,7 @@ $tables = [
         ['AllergeenId', 'INT UNSIGNED', '', 'Nee', 'FK naar Allergeen.Id. Samen met ProductId UNIQUE.'],
     ],
     'ProductPerLeverancier' => [
-        ['Id', 'INT UNSIGNED', '', 'Nee', 'PK, AUTO_INCREMENT. De specificatie noemt Id 14 twee keer; de tweede rij is Id 15 en de volgende id\'s schuiven op.'],
+        ['Id', 'INT UNSIGNED', '', 'Nee', 'PK, AUTO_INCREMENT. Rij 18 koppelt product Drop ninja\'s aan leverancier Hom Ken Food.'],
         ['LeverancierId', 'INT UNSIGNED', '', 'Nee', 'FK naar Leverancier.Id.'],
         ['ProductId', 'INT UNSIGNED', '', 'Nee', 'FK naar Product.Id.'],
         ['DatumLevering', 'DATE', '', 'Nee', 'Datum van de levering.'],
@@ -142,10 +142,10 @@ $tables = [
 
 $spec = paragraph('Database specificatie tabel', true);
 $spec .= paragraph('Database: jamin');
-$spec .= paragraph('Opdracht: BE-opdracht 03, Wijzigen leverancier');
+$spec .= paragraph('Opdracht: BE-opdracht 04, Overzicht allergenen');
 $spec .= paragraph('Naam: Arda Ozkaya');
 $spec .= paragraph('Klas: IO-SD-2509AB');
-$spec .= paragraph('Datum: 27-11-2026');
+$spec .= paragraph('Datum: 09-12-2026');
 $spec .= paragraph('Elke tabel heeft de systeemvelden IsActief, Opmerking, DatumAangemaakt en DatumGewijzigd.');
 $spec .= paragraph('');
 
@@ -172,36 +172,42 @@ $spec .= paragraph('sp_GetLeveranciersOverzicht(limit, offset): pagina van het o
 $spec .= paragraph('sp_TelLeveranciers(): totaal aantal leveranciers voor de paginering.');
 $spec .= paragraph('sp_GetLeverancierDetails(id): leverancier plus adres.');
 $spec .= paragraph('sp_WijzigLeverancier(...): wijzigt leverancier en contact in één transactie. Een postcode moet 4 cijfers en 2 letters zijn. Postcode 145XC van De Bron voldoet daar niet, dus de procedure breekt af.');
+$spec .= paragraph('sp_GetAllergenen(): keuzelijst, gesorteerd op naam.');
+$spec .= paragraph('sp_GetProductenMetAllergenen(allergeenId, limit, offset): producten die minstens één allergeen hebben. Zonder allergeenId alle producten, anders alleen producten met dat allergeen. Gesorteerd op productnaam. De applicatie stuurt limit 4.');
+$spec .= paragraph('sp_TelProductenMetAllergenen(allergeenId): totaal voor de paginering van het allergeenoverzicht.');
+$spec .= paragraph('sp_GetProduct(id): één product, voor de leverancierspagina.');
+$spec .= paragraph('sp_GetLeveranciersBijProduct(productId, limit, offset): leveranciers van een product. Contact is een LEFT JOIN, zodat een leverancier zonder adres toch terugkomt.');
+$spec .= paragraph('sp_TelLeveranciersBijProduct(productId): aantal leveranciers van een product.');
 
 saveDocx($docs.'/DatabaseSpecificatieTabel.docx', $spec, true);
 
-$plan = paragraph('Testplan van Jamin Manager - Wijzigen leverancier', true);
+$plan = paragraph('Testplan van Jamin Manager - Overzicht allergenen', true);
 $plan .= paragraph('');
 $plan .= paragraph('Naam tester: Arda Ozkaya');
 $plan .= paragraph('Scrumteam: Arda Ozkaya');
 $plan .= paragraph('Naam ontwikkelaar: Arda Ozkaya');
 $plan .= paragraph('Klas: IO-SD-2509AB');
-$plan .= paragraph('Datum: 27-11-2026');
+$plan .= paragraph('Datum: 09-12-2026');
 $plan .= paragraph('Versie: 1.0');
 $plan .= paragraph('');
 $plan .= paragraph('Versiebeheer', true);
 $plan .= table([
     ['Versie', 'Datum', 'Beschrijving', 'Door'],
-    ['1.0', '27-11-2026', 'Testplan voor user story Wijzigen leverancier', 'Arda Ozkaya'],
+    ['1.0', '09-12-2026', 'Testplan voor user story Overzicht allergenen', 'Arda Ozkaya'],
 ]);
 $plan .= paragraph('');
 $plan .= paragraph('Inleiding', true);
-$plan .= paragraph('Dit document is geschreven voor de product-owner, testers en ontwikkelaars. Het beschrijft hoe user story 01, Wijzigen leverancier, wordt getest.');
+$plan .= paragraph('Dit document is geschreven voor de product-owner, testers en ontwikkelaars. Het beschrijft hoe user story 01, Overzicht allergenen, wordt getest.');
 $plan .= paragraph('');
 $plan .= paragraph('Planning en control', true);
 $plan .= paragraph('De gebruikte test is een functionele test door de tester, gebaseerd op de acceptatiecriteria van de user story.');
 $plan .= table([
     ['Activiteit', 'Document', 'Verantwoording', 'Individueel/Groep', 'Einddatum'],
-    ['Maken testcases', 'Testplan', 'Tester', 'Individueel', '27-11-2026'],
-    ['Maken testscenario\'s', 'Testplan', 'Tester', 'Individueel', '27-11-2026'],
-    ['Maken testformulier', 'Testplan', 'Tester', 'Individueel', '27-11-2026'],
-    ['Uitvoeren test', 'Testrapport', 'Tester', 'Individueel', '27-11-2026'],
-    ['Conclusie trekken', 'Testrapport', 'Tester', 'Individueel', '27-11-2026'],
+    ['Maken testcases', 'Testplan', 'Tester', 'Individueel', '09-12-2026'],
+    ['Maken testscenario\'s', 'Testplan', 'Tester', 'Individueel', '09-12-2026'],
+    ['Maken testformulier', 'Testplan', 'Tester', 'Individueel', '09-12-2026'],
+    ['Uitvoeren test', 'Testrapport', 'Tester', 'Individueel', '09-12-2026'],
+    ['Conclusie trekken', 'Testrapport', 'Tester', 'Individueel', '09-12-2026'],
 ]);
 $plan .= paragraph('');
 $plan .= paragraph('Testomgeving', true);
@@ -211,82 +217,92 @@ $plan .= paragraph('Beschrijving rol tester', true);
 $plan .= paragraph('De tester is verantwoordelijk voor de testformulieren, het testplan, het testrapport en het uitvoeren van de tests.');
 $plan .= paragraph('');
 $plan .= paragraph('User story 1', true);
-$plan .= paragraph('Feature: Wijzigen leverancier');
-$plan .= paragraph('Als manager wil ik leveranciergegevens kunnen wijzigen zodat ik alle leveranciergegevens up-to-date kan houden.');
+$plan .= paragraph('Feature: Overzicht allergenen');
+$plan .= paragraph('Als manager wil ik een overzicht kunnen zien van producten die allergenen bevatten en informatie over de leverancier, zodat ik snel de leverancier kan bellen als er een noodgeval is met betrekking tot het allergeen.');
 $plan .= paragraph('');
 $plan .= paragraph('Testscenario\'s (acceptatiecriteria)', true);
-$plan .= paragraph('Scenario_01: Ik kan leveranciergegevens wijzigen.', true);
-$plan .= paragraph('Gegeven: ik ben ingelogd in de webapplicatie van Jamin. Ik klik op Wijzigen Leveranciers en kom op Overzicht leveranciers. Er is server-side pagination met maximaal 4 records. Ik open Astra Sweets via het pen-icoon, klik op Wijzig en zie het formulier.');
-$plan .= paragraph('Wanneer: ik Mobiel wijzig in 06-39398825, Straatnaam wijzig in Den Dolderlaan en op Sla op klik.');
-$plan .= paragraph('Dan: ik krijg de melding "De wijzigingen zijn doorgevoerd" en word na 3 seconden doorgestuurd naar Leverancier Details van Astra Sweets.');
+$plan .= paragraph('Scenario_01: Ik kan een overzicht inzien van alleen die producten die allergenen bevatten.', true);
+$plan .= paragraph('Gegeven: ik ben ingelogd en klik op Overzicht Allergenen. Ik zie producten met allergenen, gesorteerd op productnaam van A tot Z. Maximaal 4 producten per pagina.');
+$plan .= paragraph('Wanneer: ik in de keuzelijst Lactose selecteer en op Maak selectie klik.');
+$plan .= paragraph('Dan: zie ik alleen Honingdrop, Kruis Drop en Zoute Ruitjes.');
 $plan .= paragraph('');
-$plan .= paragraph('Scenario_02: Ik kan niet leveranciergegevens wijzigen.', true);
-$plan .= paragraph('Gegeven: dezelfde route als scenario 1, maar ik open De Bron.');
-$plan .= paragraph('Wanneer: ik Mobiel wijzig in 06-39398825 en op Sla op klik.');
-$plan .= paragraph('Dan: ik krijg de melding "Door een technische storing is het niet mogelijk de wijziging door te voeren. Probeer het op een later moment nog eens" en word na 3 seconden doorgestuurd naar Leverancier Details van De Bron.');
-$plan .= paragraph('Oorzaak in de testdata: de postcode van De Bron is 145XC. Een Nederlandse postcode heeft 4 cijfers en 2 letters. De stored procedure breekt de wijziging daarom af.');
+$plan .= paragraph('Scenario_02: Ik kan informatie zien over de leverancier van een product met een allergeen.', true);
+$plan .= paragraph('Gegeven: het overzicht is gefilterd op Lactose.');
+$plan .= paragraph('Wanneer: ik op het vraagteken klik bij Kruis Drop.');
+$plan .= paragraph('Dan: kom ik op Overzicht leverancier gegevens van De Bron, met contactpersoon Remco Veenstra, nummer L1023857736, mobiel 06-34291234 en adres Leon van Bonstraat 213, 145XC Lunteren.');
+$plan .= paragraph('');
+$plan .= paragraph('Scenario_03: Ik kan geen contactgegevens zien over de leverancier van een product met een allergeen.', true);
+$plan .= paragraph('Gegeven: ik selecteer Soja en klik op Maak selectie. Ik zie alleen producten met soja.');
+$plan .= paragraph('Wanneer: ik op het vraagteken klik bij Drop ninja\'s.');
+$plan .= paragraph('Dan: kom ik op Overzicht leverancier gegevens van Hom Ken Food en zie ik de mededeling "Er is zijn geen adresgegevens bekent".');
 $plan .= paragraph('');
 $plan .= paragraph('Testcasussen', true);
-$plan .= paragraph('User story 1: Wijzigen leverancier');
-$plan .= paragraph('Datum: 27-11-2026. Naam tester: Arda Ozkaya.');
+$plan .= paragraph('User story 1: Overzicht allergenen');
+$plan .= paragraph('Datum: 09-12-2026. Naam tester: Arda Ozkaya.');
 $plan .= paragraph('');
-$plan .= paragraph('Testscenario: leveranciergegevens wijzigen');
+$plan .= paragraph('Testscenario: overzicht allergenen en leverancierinformatie');
 $plan .= table([
     ['TestId', 'Ik doe', 'Ik zie', 'Ik verwacht'],
-    ['1', 'Ik log in, open Wijzigen Leveranciers, controleer dat pagina 1 maximaal 4 leveranciers toont, open Astra Sweets, klik Wijzig, zet Mobiel op 06-39398825 en Straatnaam op Den Dolderlaan en klik Sla op.', 'De melding "De wijzigingen zijn doorgevoerd". Na 3 seconden de detailpagina met mobiel 06-39398825 en straatnaam Den Dolderlaan.', 'De melding "De wijzigingen zijn doorgevoerd" en na 3 seconden Leverancier Details van Astra Sweets met de nieuwe waarden.'],
-    ['2', 'Vanaf het overzicht open ik pagina 2 en controleer ik Quality Street en Venco. Daarna ga ik terug, open De Bron, klik Wijzig, zet alleen Mobiel op 06-39398825 en klik Sla op.', 'De melding over de technische storing. Na 3 seconden de detailpagina van De Bron. Mobiel staat nog op 06-34291234.', 'De melding "Door een technische storing is het niet mogelijk de wijziging door te voeren. Probeer het op een later moment nog eens" en na 3 seconden Leverancier Details van De Bron, zonder dat de wijziging is opgeslagen.'],
+    ['1', 'Ik log in, klik op Overzicht Allergenen, controleer de sortering en dat pagina 1 maximaal 4 producten toont, kies Lactose en klik Maak selectie.', 'Alleen Honingdrop, Kruis Drop en Zoute Ruitjes.', 'Alleen producten met het allergeen Lactose, gesorteerd op productnaam, maximaal 4 per pagina.'],
+    ['2', 'Bij de Lactose-selectie klik ik op het vraagteken van Kruis Drop.', 'Overzicht leverancier gegevens van De Bron, met adres Leon van Bonstraat 213, 145XC Lunteren.', 'Alle leveranciergegevens van de leverancier van Kruis Drop.'],
+    ['3', 'Ik ga terug, kies Soja, klik Maak selectie en daarna het vraagteken van Drop ninja\'s.', 'Hom Ken Food, en de mededeling "Er is zijn geen adresgegevens bekent".', 'De leverancier van Drop ninja\'s, zonder adresgegevens, met precies die mededeling.'],
 ]);
 
 saveDocx($docs.'/Testplan.docx', $plan);
 
-$report = paragraph('Testrapport: Jamin Manager - Wijzigen leverancier', true);
+$report = paragraph('Testrapport: Jamin Manager - Overzicht allergenen', true);
 $report .= paragraph('');
 $report .= paragraph('Naam tester: Arda Ozkaya');
 $report .= paragraph('Naam ontwikkelaar: Arda Ozkaya');
-$report .= paragraph('Datum: 27-11-2026');
+$report .= paragraph('Datum: 09-12-2026');
 $report .= paragraph('Klas: IO-SD-2509AB');
 $report .= paragraph('');
 $report .= table([
     ['Versie', 'Opmerkingen', 'Datum', 'Door'],
-    ['1.0', 'Ik heb user story Wijzigen leverancier getest in de browser.', '27-11-2026', 'Arda Ozkaya'],
+    ['1.0', 'Ik heb user story Overzicht allergenen getest in de browser.', '09-12-2026', 'Arda Ozkaya'],
 ]);
 $report .= paragraph('');
 $report .= paragraph('Inleiding', true);
-$report .= paragraph('Dit document is opgesteld voor ontwikkelaars, product-owners en testers. Het bespreekt de testresultaten van de acceptatiecriteria van user story 01 en een verbetervoorstel.');
+$report .= paragraph('Dit document is opgesteld voor ontwikkelaars, product-owners en testers. Het bespreekt de testresultaten van de drie scenario\'s van user story 01 en een verbetervoorstel.');
 $report .= paragraph('');
 $report .= paragraph('Conclusies', true);
-$report .= paragraph('Scenario 1 en scenario 2 doen wat de user story beschrijft. Het overzicht toont maximaal 4 leveranciers per pagina. Pagina 2 toont Quality Street en Venco. Er zijn geen afwijkingen tussen het verwachte en het echte resultaat.');
+$report .= paragraph('De drie scenario\'s doen wat de user story beschrijft. Het overzicht toont alleen producten met allergenen, gesorteerd op productnaam, met maximaal 4 producten per pagina. Er zijn geen afwijkingen tussen het verwachte en het echte resultaat.');
 $report .= paragraph('');
-$report .= paragraph('User story 1: Wijzigen leverancier', true);
+$report .= paragraph('User story 1: Overzicht allergenen', true);
 $report .= paragraph('');
 $report .= paragraph('Benoem bugs', true);
-$report .= paragraph('Geen bugs. Het resultaat van het happy scenario en het unhappy scenario komt overeen met het verwachte resultaat.');
+$report .= paragraph('Geen bugs. Het resultaat van de drie scenario\'s komt overeen met het verwachte resultaat.');
 $report .= paragraph('');
 $report .= paragraph('TestId 1');
-$report .= paragraph('Ik doe: Astra Sweets wijzigen, mobiel 06-39398825 en straatnaam Den Dolderlaan.');
-$report .= paragraph('Ik zie: de melding "De wijzigingen zijn doorgevoerd" en na 3 seconden de detailpagina met die nieuwe waarden.');
-$report .= paragraph('Ik verwacht: dezelfde melding en dezelfde doorverwijzing. Resultaat: geslaagd.');
+$report .= paragraph('Ik doe: inloggen, Overzicht Allergenen openen, Lactose kiezen en op Maak selectie klikken.');
+$report .= paragraph('Ik zie: Honingdrop, Kruis Drop en Zoute Ruitjes. Producten zonder dat allergeen staan er niet bij.');
+$report .= paragraph('Ik verwacht: alleen producten met Lactose, op naam gesorteerd. Resultaat: geslaagd.');
 $report .= paragraph('');
 $report .= paragraph('TestId 2');
-$report .= paragraph('Ik doe: bij De Bron alleen het mobiele nummer wijzigen in 06-39398825.');
-$report .= paragraph('Ik zie: de melding over de technische storing. Na 3 seconden staat op de detailpagina nog het oude nummer 06-34291234.');
-$report .= paragraph('Ik verwacht: die storingmelding en geen opgeslagen wijziging. Resultaat: geslaagd.');
-$report .= paragraph('Toelichting, geen bug: Contact.Postcode van De Bron is 145XC. sp_WijzigLeverancier eist 4 cijfers en 2 letters en gooit daarom een databasefout. De applicatie vangt die fout af en toont de afgesproken melding.');
+$report .= paragraph('Ik doe: bij Kruis Drop op het vraagteken klikken.');
+$report .= paragraph('Ik zie: De Bron, Remco Veenstra, L1023857736, 06-34291234, Leon van Bonstraat 213, 145XC, Lunteren.');
+$report .= paragraph('Ik verwacht: alle leveranciergegevens van Kruis Drop. Resultaat: geslaagd.');
+$report .= paragraph('');
+$report .= paragraph('TestId 3');
+$report .= paragraph('Ik doe: Soja selecteren, Maak selectie klikken en bij Drop ninja\'s op het vraagteken klikken.');
+$report .= paragraph('Ik zie: Hom Ken Food en de mededeling "Er is zijn geen adresgegevens bekent".');
+$report .= paragraph('Ik verwacht: de leverancier zonder adres, met precies die mededeling. Resultaat: geslaagd.');
+$report .= paragraph('Toelichting, geen bug: Leverancier.ContactId van Hom Ken Food is NULL. De stored procedure koppelt het adres met een LEFT JOIN, en de pagina toont daarom de afgesproken mededeling.');
 $report .= paragraph('');
 $report .= paragraph('Benoem ontbrekend scenario van bestaande user story', true);
-$report .= paragraph('Scenario_03: Ik kan een leverancier niet opslaan als een verplicht veld leeg is.');
-$report .= paragraph('Gegeven: ik ben ingelogd en sta op Wijzig Leveranciergegevens van Astra Sweets.');
-$report .= paragraph('Wanneer: ik het veld Mobiel leegmaak en op Sla op klik.');
-$report .= paragraph('Dan: blijf ik op het formulier en zie ik de melding "Het veld mobiel is verplicht."');
-$report .= paragraph('Dit scenario zit niet in de opdracht. Het formulier doet dit al wel.');
+$report .= paragraph('Scenario_04: Ik kan een onbekend allergeen niet selecteren via de adresbalk.');
+$report .= paragraph('Gegeven: ik ben ingelogd.');
+$report .= paragraph('Wanneer: ik /allergenen?allergeen=999 open.');
+$report .= paragraph('Dan: zie ik de melding "Het gekozen allergeen bestaat niet." en het volledige overzicht van producten met allergenen.');
+$report .= paragraph('Dit scenario zit niet in de opdracht. De applicatie doet dit al wel.');
 $report .= paragraph('');
 $report .= paragraph('Benoem nieuwe user story (verbetervoorstel)', true);
-$report .= paragraph('Feature: Ongeldige postcode herstellen');
-$report .= paragraph('Als manager wil ik bij een mislukte wijziging zien welk veld de technische fout veroorzaakt, zodat ik de gegevens kan corrigeren zonder te gokken.');
-$report .= paragraph('Scenario: De Bron krijgt een geldige postcode.');
-$report .= paragraph('Gegeven: ik sta op het wijzigformulier van De Bron en de postcode is 145XC.');
-$report .= paragraph('Wanneer: ik de postcode wijzig in 6741XC, het mobiele nummer wijzig en op Sla op klik.');
-$report .= paragraph('Dan: krijg ik de melding "De wijzigingen zijn doorgevoerd" en zijn mobiel en postcode opgeslagen.');
+$report .= paragraph('Feature: Telefoonnummer direct bellen');
+$report .= paragraph('Als manager wil ik op het leverancierscherm op het mobiele nummer kunnen tikken, zodat ik bij een noodgeval meteen kan bellen.');
+$report .= paragraph('Scenario: bellen vanuit de leverancierspagina.');
+$report .= paragraph('Gegeven: ik sta op Overzicht leverancier gegevens van De Bron.');
+$report .= paragraph('Wanneer: ik op 06-34291234 klik.');
+$report .= paragraph('Dan: opent het apparaat een belactie naar dat nummer.');
 
 saveDocx($docs.'/Testrapport.docx', $report);
 
