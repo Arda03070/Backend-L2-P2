@@ -13,6 +13,12 @@ DROP PROCEDURE IF EXISTS sp_GetLeveranciersOverzicht;
 DROP PROCEDURE IF EXISTS sp_TelLeveranciers;
 DROP PROCEDURE IF EXISTS sp_GetLeverancierDetails;
 DROP PROCEDURE IF EXISTS sp_WijzigLeverancier;
+DROP PROCEDURE IF EXISTS sp_GetAllergenen;
+DROP PROCEDURE IF EXISTS sp_GetProductenMetAllergenen;
+DROP PROCEDURE IF EXISTS sp_TelProductenMetAllergenen;
+DROP PROCEDURE IF EXISTS sp_GetProduct;
+DROP PROCEDURE IF EXISTS sp_GetLeveranciersBijProduct;
+DROP PROCEDURE IF EXISTS sp_TelLeveranciersBijProduct;
 
 DELIMITER $$
 
@@ -56,7 +62,7 @@ BEGIN
         ,c.Postcode
         ,c.Stad
     FROM Leverancier AS l
-    INNER JOIN Contact AS c
+    LEFT JOIN Contact AS c
         ON c.Id = l.ContactId
     WHERE l.Id = pId;
 END$$
@@ -116,6 +122,120 @@ BEGIN
     WHERE Id = vContactId;
 
     COMMIT;
+END$$
+
+
+CREATE PROCEDURE sp_GetAllergenen()
+BEGIN
+    SELECT
+         Id
+        ,Naam
+    FROM Allergeen
+    ORDER BY Naam ASC;
+END$$
+
+
+-- pAllergeenId NULL means every product that has at least one allergen.
+-- The application always sends a maximum of 4 rows per page.
+CREATE PROCEDURE sp_GetProductenMetAllergenen(
+    IN pAllergeenId INT,
+    IN pLimit INT,
+    IN pOffset INT
+)
+BEGIN
+    SELECT
+         p.Id
+        ,p.Naam
+        ,GROUP_CONCAT(DISTINCT a.Naam ORDER BY a.Naam SEPARATOR ', ') AS Allergenen
+    FROM Product AS p
+    INNER JOIN ProductPerAllergeen AS ppa
+        ON ppa.ProductId = p.Id
+    INNER JOIN Allergeen AS a
+        ON a.Id = ppa.AllergeenId
+    WHERE pAllergeenId IS NULL
+       OR pAllergeenId = 0
+       OR EXISTS (
+            SELECT 1
+            FROM ProductPerAllergeen AS gekozen
+            WHERE gekozen.ProductId = p.Id
+              AND gekozen.AllergeenId = pAllergeenId
+       )
+    GROUP BY p.Id, p.Naam
+    ORDER BY p.Naam ASC
+    LIMIT pOffset, pLimit;
+END$$
+
+
+CREATE PROCEDURE sp_TelProductenMetAllergenen(
+    IN pAllergeenId INT
+)
+BEGIN
+    SELECT COUNT(DISTINCT p.Id) AS Totaal
+    FROM Product AS p
+    INNER JOIN ProductPerAllergeen AS ppa
+        ON ppa.ProductId = p.Id
+    WHERE pAllergeenId IS NULL
+       OR pAllergeenId = 0
+       OR ppa.AllergeenId = pAllergeenId;
+END$$
+
+
+CREATE PROCEDURE sp_GetProduct(
+    IN pId INT UNSIGNED
+)
+BEGIN
+    SELECT
+         Id
+        ,Naam
+    FROM Product
+    WHERE Id = pId;
+END$$
+
+
+CREATE PROCEDURE sp_GetLeveranciersBijProduct(
+    IN pProductId INT UNSIGNED,
+    IN pLimit INT,
+    IN pOffset INT
+)
+BEGIN
+    SELECT
+         l.Id
+        ,l.Naam
+        ,l.ContactPersoon
+        ,l.LeverancierNummer
+        ,l.Mobiel
+        ,c.Straat
+        ,c.Huisnummer
+        ,c.Postcode
+        ,c.Stad
+    FROM ProductPerLeverancier AS ppl
+    INNER JOIN Leverancier AS l
+        ON l.Id = ppl.LeverancierId
+    LEFT JOIN Contact AS c
+        ON c.Id = l.ContactId
+    WHERE ppl.ProductId = pProductId
+    GROUP BY
+         l.Id
+        ,l.Naam
+        ,l.ContactPersoon
+        ,l.LeverancierNummer
+        ,l.Mobiel
+        ,c.Straat
+        ,c.Huisnummer
+        ,c.Postcode
+        ,c.Stad
+    ORDER BY l.Naam ASC
+    LIMIT pOffset, pLimit;
+END$$
+
+
+CREATE PROCEDURE sp_TelLeveranciersBijProduct(
+    IN pProductId INT UNSIGNED
+)
+BEGIN
+    SELECT COUNT(DISTINCT ppl.LeverancierId) AS Totaal
+    FROM ProductPerLeverancier AS ppl
+    WHERE ppl.ProductId = pProductId;
 END$$
 
 DELIMITER ;
