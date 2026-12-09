@@ -1,9 +1,10 @@
 -- Step: 01
--- Goal: Create database jamin for BE-opdracht 03 (Wijzigen leverancier)
+-- Goal: Create database jamin for BE-opdracht 04 (Overzicht allergenen)
 -- **********************************************************************************
 -- Version       Date:           Author:                     Description:
 -- *******       **********      ****************            ******************
 -- 01            27-11-2026      Arda Ozkaya                 Structuur, relaties en testdata
+-- 02            09-12-2026      Arda Ozkaya                 Drop ninja's en Hom Ken Food (ContactId NULL)
 -- **********************************************************************************
 
 DROP DATABASE IF EXISTS `jamin`;
@@ -50,7 +51,8 @@ INSERT INTO Product (Id, Naam, Barcode) VALUES
     ,(10, 'Winegums',       '8719587327527')
     ,(11, 'Drop Munten',    '8719587322345')
     ,(12, 'Kruis Drop',     '8719587322265')
-    ,(13, 'Zoute Ruitjes',  '8719587323256');
+    ,(13, 'Zoute Ruitjes',  '8719587323256')
+    ,(14, 'Drop ninja''s',  '8719587323277');
 
 
 -- Step: 03
@@ -116,7 +118,7 @@ INSERT INTO Contact (Id, Straat, Huisnummer, Postcode, Stad) VALUES
 
 -- Step: 05
 -- Goal: Create table Leverancier
--- Quality Street (Id 6) is het extra record uit de specificatie.
+-- Hom Ken Food (Id 7) heeft geen contactrecord. ContactId mag daarom NULL zijn.
 -- **********************************************************************************
 
 DROP TABLE IF EXISTS Leverancier;
@@ -128,7 +130,7 @@ CREATE TABLE Leverancier
    ,ContactPersoon      VARCHAR(100)                    NOT NULL
    ,LeverancierNummer   VARCHAR(20)                     NOT NULL
    ,Mobiel              VARCHAR(20)                     NOT NULL
-   ,ContactId           INT             UNSIGNED        NOT NULL
+   ,ContactId           INT             UNSIGNED            NULL    DEFAULT NULL
    ,IsActief            BIT                             NOT NULL    DEFAULT 1
    ,Opmerking           VARCHAR(250)                        NULL    DEFAULT NULL
    ,DatumAangemaakt     DATETIME(6)                     NOT NULL    DEFAULT CURRENT_TIMESTAMP(6)
@@ -147,7 +149,8 @@ INSERT INTO Leverancier (Id, Naam, ContactPersoon, LeverancierNummer, Mobiel, Co
     ,(3, 'Haribo',         'Sven Stalman',      'L1029324748', '06-24383291', 3)
     ,(4, 'Basset',         'Joyce Stelterberg', 'L1023845773', '06-48293823', 4)
     ,(5, 'De Bron',        'Remco Veenstra',    'L1023857736', '06-34291234', 5)
-    ,(6, 'Quality Street', 'Johan Nooij',       'L1029234586', '06-23458456', 6);
+    ,(6, 'Quality Street', 'Johan Nooij',       'L1029234586', '06-23458456', 6)
+    ,(7, 'Hom Ken Food',   'Hom Ken',           'L1029234599', '06-23458477', NULL);
 
 
 -- Step: 06
@@ -224,13 +227,13 @@ INSERT INTO ProductPerAllergeen (Id, ProductId, AllergeenId) VALUES
     ,(9,  12, 4)
     ,(10, 13, 1)
     ,(11, 13, 4)
-    ,(12, 13, 5);
+    ,(12, 13, 5)
+    ,(13, 14, 5);
 
 
 -- Step: 08
 -- Goal: Create table ProductPerLeverancier
--- De specificatie geeft twee keer Id 14. Een primary key moet uniek zijn,
--- daarom krijgt de tweede rij Id 15 en schuiven de volgende id's één op.
+-- Rij 18 koppelt Drop ninja's aan Hom Ken Food. Die leverancier heeft geen adres.
 -- **********************************************************************************
 
 DROP TABLE IF EXISTS ProductPerLeverancier;
@@ -281,7 +284,8 @@ INSERT INTO ProductPerLeverancier
     ,(14, 5, 11, '2023-04-10', 47, '2023-04-17')
     ,(15, 5, 11, '2023-04-19', 60, '2023-04-26')
     ,(16, 5, 12, '2023-04-11', 45, NULL)
-    ,(17, 5, 13, '2023-04-12', 23, NULL);
+    ,(17, 5, 13, '2023-04-12', 23, NULL)
+    ,(18, 7, 14, '2023-04-14', 20, NULL);
 
 
 -- Step: 09
