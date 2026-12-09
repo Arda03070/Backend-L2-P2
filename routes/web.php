@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AllergeenController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LeverancierController;
@@ -16,6 +17,13 @@ Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
 
 Route::middleware('auth')->group(function () {
     Route::get('/', [HomeController::class, 'index'])->name('home');
+
+    Route::get('/allergenen', [AllergeenController::class, 'index'])
+        ->name('allergenen.index');
+
+    Route::get('/allergenen/product/{product}/leverancier', [AllergeenController::class, 'leverancier'])
+        ->whereNumber('product')
+        ->name('allergenen.leverancier');
 
     Route::get('/leveranciers', [LeverancierController::class, 'index'])
         ->name('leveranciers.index');

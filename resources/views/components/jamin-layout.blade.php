@@ -23,10 +23,16 @@
             a { color: #1f4e79; }
             button, .knop { display: inline-block; background: #1f4e79; color: #fff; border: 0; border-radius: 4px; padding: 8px 14px; text-decoration: none; cursor: pointer; font-size: 14px; }
             button.secundair, .knop.secundair { background: #fff; color: #1f4e79; border: 1px solid #1f4e79; }
-            .pen { color: #1f4e79; display: inline-flex; }
+            .pen { color: #1f4e79; display: flex; align-items: center; width: 100%; min-height: 28px; }
+            .pen svg { pointer-events: none; }
             .kaart { background: #fff; border: 1px solid #ddd; padding: 20px; max-width: 420px; }
             label { display: block; margin: 12px 0 4px; font-weight: bold; }
-            input { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #bbb; border-radius: 4px; }
+            input, select { box-sizing: border-box; padding: 8px; border: 1px solid #bbb; border-radius: 4px; font-size: 14px; }
+            input { width: 100%; }
+            select { min-width: 220px; background: #fff; }
+            .filter { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; margin-top: 8px; }
+            .filter label { margin: 0 0 4px; }
+            .info { display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; border: 2px solid #1f4e79; border-radius: 50%; color: #1f4e79; font-weight: bold; text-decoration: none; }
             .fouten { background: #fde8e8; border: 1px solid #f5b5b5; padding: 12px; margin-bottom: 16px; }
             .melding { padding: 14px; margin: 16px 0; border: 1px solid; }
             .melding.gelukt { background: #e8f6ee; border-color: #9ddeb4; }

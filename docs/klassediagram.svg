@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="860" viewBox="0 0 1280 860">
-  <rect width="1280" height="860" fill="#f7f9fb"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1180" viewBox="0 0 1280 1180">
+  <rect width="1280" height="1180" fill="#f7f9fb"/>
   <text x="40" y="40" font-family="Arial" font-size="22" font-weight="bold" fill="#1f4e79">Klassediagram Jamin Manager</text>
-  <text x="40" y="64" font-family="Arial" font-size="14" fill="#333">BE-opdracht 03 · Wijzigen leverancier · Laravel MVC, PDO en stored procedures</text>
+  <text x="40" y="64" font-family="Arial" font-size="14" fill="#333">BE-opdracht 04 · Overzicht allergenen · Laravel MVC, PDO en stored procedures</text>
 
   <g font-family="Arial" font-size="13">
     <g transform="translate(40,100)">
@@ -107,5 +107,44 @@
       <path d="M0,0 L6,3 L0,6" fill="#1f4e79"/>
     </marker>
   </defs>
-  <text x="40" y="820" font-family="Arial" font-size="13" fill="#333">Pijlen: de controller gebruikt de repository, de paginering en de melding. Inloggen gebruikt User. De repository praat via PDO met MySQL.</text>
+  <g font-family="Arial" font-size="13">
+    <g transform="translate(40,700)">
+      <rect width="300" height="230" fill="#fff" stroke="#1f4e79" stroke-width="2"/>
+      <rect width="300" height="28" fill="#1f4e79"/>
+      <text x="12" y="19" fill="#fff" font-weight="bold">AllergeenController</text>
+      <text x="12" y="52" fill="#333">- allergenen: AllergeenPdoRepository</text>
+      <text x="12" y="74" fill="#333">- adressen: AdresMelding</text>
+      <text x="12" y="104" fill="#333">+ index(Request): View</text>
+      <text x="12" y="126" fill="#333">+ leverancier(Request, int): View</text>
+      <text x="12" y="166" fill="#666">Controller, geen SQL</text>
+      <text x="12" y="190" fill="#666">filtert op allergeen en</text>
+      <text x="12" y="212" fill="#666">toont de leverancier</text>
+    </g>
+
+    <g transform="translate(380,700)">
+      <rect width="360" height="250" fill="#fff" stroke="#1f4e79" stroke-width="2"/>
+      <rect width="360" height="28" fill="#1f4e79"/>
+      <text x="12" y="19" fill="#fff" font-weight="bold">AllergeenPdoRepository</text>
+      <text x="12" y="52" fill="#333">- paginering: Paginering</text>
+      <text x="12" y="82" fill="#333">+ keuzelijst(): array</text>
+      <text x="12" y="104" fill="#333">+ overzicht(int|null, int): array</text>
+      <text x="12" y="126" fill="#333">+ product(int): object|null</text>
+      <text x="12" y="148" fill="#333">+ leveranciersVanProduct(int, int): array</text>
+      <text x="12" y="178" fill="#666">Model-laag, PDO CALL</text>
+      <text x="12" y="202" fill="#666">sp_GetProductenMetAllergenen</text>
+      <text x="12" y="224" fill="#666">sp_GetLeveranciersBijProduct</text>
+    </g>
+
+    <g transform="translate(780,700)">
+      <rect width="280" height="170" fill="#fff" stroke="#1f4e79" stroke-width="2"/>
+      <rect width="280" height="28" fill="#1f4e79"/>
+      <text x="12" y="19" fill="#fff" font-weight="bold">AdresMelding</text>
+      <text x="12" y="52" fill="#333">+ GEEN_ADRES: string</text>
+      <text x="12" y="82" fill="#333">+ tekst(string|null): string|null</text>
+      <text x="12" y="122" fill="#666">scenario 3: geen adres</text>
+      <text x="12" y="146" fill="#666">bij Hom Ken Food</text>
+    </g>
+  </g>
+
+  <text x="40" y="1140" font-family="Arial" font-size="13" fill="#333">Pijlen: controllers gebruiken repositories, paginering en meldingen. De repositories praten via PDO met MySQL.</text>
 </svg>
